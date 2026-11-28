@@ -39,6 +39,17 @@ in
     "${homeMod}/cli/odu.nix"
     "${homeMod}/work/juspay.nix"
     "${homeMod}/work/litellm.nix"
+    "${homeMod}/services/drishti"
+    {
+      services.drishti.hosts = [
+        "localhost"
+        "petit"
+        "pureintent"
+        "naiveintent"
+        "pce"
+        "croissant"
+      ];
+    }
   ];
 
   # Kolu now runs on pureintent (see configurations/nixos/pureintent/kolu.nix).
