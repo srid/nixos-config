@@ -33,6 +33,11 @@ in
     })
     # LITELLM_API_KEY for Juspay's gateway
     "${homeMod}/work/litellm.nix"
+    flake.inputs.agent-distro.homeManagerModules.default
+    "${homeMod}/services/omp-auth-broker-token.nix"
+    {
+      services.agent-distro.omp.authBroker.url = "http://pureintent.rooster-blues.ts.net:8765";
+    }
   ];
 
   zramSwap.enable = true;
