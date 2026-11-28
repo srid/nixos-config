@@ -19,6 +19,8 @@ in
     ./dell-xps-16.nix
     ./geforce-now.nix
     ./desktop
+    (self + /modules/nixos/linux/deskflow)
+    ./deskflow.nix
     ./tailscale.nix
     (self + /modules/nixos/cache.nix)
     (self + /modules/nixos/linux/devbox.nix)

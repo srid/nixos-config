@@ -2,6 +2,7 @@
 let
   input = import ./input-preferences.nix;
   focusOrLaunch = pkgs.callPackage ./focus-or-launch.nix { };
+  niriInputPortal = pkgs.callPackage ../../../../modules/nixos/linux/deskflow/niri-input-portal.nix { };
   # olai runs as a user service on this laptop (configurations/nixos/gossamer/olai.nix),
   # exposed as https://gossamer.rooster-blues.ts.net/; this is its installed PWA
   # ("olai [gossamer]") in the Default profile.
@@ -111,6 +112,7 @@ in
           Mod+F1 { spawn "${pkgs.asdbctl}/bin/asdbctl" "down"; }
           Mod+F2 { spawn "${pkgs.asdbctl}/bin/asdbctl" "up"; }
           Print { screenshot; }
+          Mod+Shift+Escape allow-inhibiting=false { spawn "${niriInputPortal}/bin/niri-input-portal" "--release"; }
           F9 repeat=false { spawn "${pkgs.kooha}/bin/kooha"; }
           Ctrl+Alt+Delete { quit; }
         }
