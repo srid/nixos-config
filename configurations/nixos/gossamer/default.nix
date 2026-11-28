@@ -21,6 +21,7 @@ in
     ./desktop
     (self + /modules/nixos/linux/deskflow)
     ./deskflow.nix
+    ./auth-broker.nix
     ./tailscale.nix
     (self + /modules/nixos/cache.nix)
     (self + /modules/nixos/linux/devbox.nix)

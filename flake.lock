@@ -48,11 +48,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1794405795,
-        "narHash": "sha256-ESWUrZb2xk6N0YNMWrZ4ldWNkcW0KbTwzwrQNNp7RXs=",
+        "lastModified": 1795890409,
+        "narHash": "sha256-XOo9+dMbzj2q7cX3QMbkzR8Z+XnA2NURD1iZoQwm5HI=",
         "owner": "juspay",
         "repo": "agent-distro",
-        "rev": "225053c21c25e1e0cb2b43b5ebbbb74b66dac98b",
+        "rev": "b3dd11a8d412e7bd8b384b55b0edd0d34aff29ab",
         "type": "github"
       },
       "original": {

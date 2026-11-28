@@ -94,6 +94,14 @@ in
     # LITELLM_API_KEY for Juspay's gateway (agenix → ~/.bashrc). Kolu's
     # terminals run on this host now, so agents started there need it.
     "${homeMod}/work/litellm.nix"
+    "${homeMod}/services/omp-agent-distro.nix"
+    "${homeMod}/services/omp-auth-broker-token.nix"
+    {
+      services.agent-distro.omp.authBroker.serve = {
+        enable = true;
+        port = 8765;
+      };
+    }
 
     # "${homeMod}/services/dropbox.nix"
     # "${homeMod}/services/obsidian.nix"

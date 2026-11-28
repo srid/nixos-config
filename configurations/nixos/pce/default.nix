@@ -45,6 +45,11 @@ in
   # pureintent/naiveintent; agent-distro prompts without it.
   home-manager.sharedModules = [
     "${homeMod}/work/litellm.nix"
+    "${homeMod}/services/omp-agent-distro.nix"
+    "${homeMod}/services/omp-auth-broker-token.nix"
+    {
+      services.agent-distro.omp.authBroker.url = "http://pureintent.rooster-blues.ts.net:8765";
+    }
   ];
 
   # Not enrolled unattended: run `tailscale up` once after the install.
