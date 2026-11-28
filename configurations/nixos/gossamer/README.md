@@ -32,6 +32,7 @@ while hidden. A 4500 K night-light tint stays on all day.
 | Meta+V / Meta+Q / Meta+L | Floating / close window / lock |
 | Meta+F1/F2 | Studio Display brightness down/up; also works in Plasma |
 | Print / F9 | Screenshot / Kooha recorder |
+| Meta+Shift+Escape | Release Deskflow input capture (niri portal) |
 | Meta+D / Meta+Shift+D | Start or stop dictation / cancel dictation |
 | Meta+Shift+/ / Ctrl+Alt+Delete | Shortcut help / logout confirmation |
 
@@ -117,6 +118,7 @@ Serve provides HTTPS within the tailnet, not Funnel.
 | `dell-xps-16.nix`, `camera.nix`, `apple-studio-display.nix` | Hardware drivers and device workarounds |
 | `crash-capture.nix` | Panic-on-oops/lockup sysctls and journald sync interval, so a freeze leaves a dump |
 | `desktop/default.nix` | Session composition and login screen |
+| `deskflow.nix` | Deskflow server/screen settings; GUI starts at login |
 | `desktop/plasma.nix`, `desktop/niri.nix`, `desktop/noctalia.nix` | Desktop-specific settings and controls |
 | `desktop/noctalia-calendar.nix` | Google Calendar account and event display |
 | `desktop/input-preferences.nix`, `desktop/displays.nix`, `desktop/power.nix` | Input preferences, monitor profiles, sleep policy |
