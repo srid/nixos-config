@@ -49,6 +49,16 @@ in
       "org.freedesktop.impl.portal.InputCapture" = "niri-input";
       "org.freedesktop.impl.portal.Clipboard" = "niri-input";
     };
+    systemd.user.services.niri-input-portal = {
+      description = "niri InputCapture portal backend";
+      serviceConfig = {
+        Type = "dbus";
+        BusName = "org.freedesktop.impl.portal.desktop.niri-input";
+        ExecStart = "${niriInputPortal}/bin/niri-input-portal";
+        Restart = "on-failure";
+        Environment = [ "PATH=${lib.makeBinPath [ pkgs.niri ]}:/run/current-system/sw/bin" ];
+      };
+    };
 
     # Deskflow clients connect to the server's 24800/tcp. Keep it on the tailnet.
     networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 24800 ];
