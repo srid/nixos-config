@@ -1,12 +1,7 @@
-# agent-distro per the PR's Home Manager one-liner. The pinned `inputs.skills`
-# profile cannot be built in a pure eval (one of its plugins names a flake
-# reference), so use the documented string reference, resolved at launch.
+# Import agent-distro's Home Manager module for the authBroker options only.
+# The standalone install (CLI shims and update timer) stays disabled; agents
+# are run through kolu.
 { flake, ... }:
 {
   imports = [ flake.inputs.agent-distro.homeManagerModules.default ];
-
-  services.agent-distro = {
-    enable = true;
-    profiles = [ "github:juspay/skills" ];
-  };
 }
