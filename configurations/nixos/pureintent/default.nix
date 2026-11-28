@@ -94,7 +94,7 @@ in
     # LITELLM_API_KEY for Juspay's gateway (agenix → ~/.bashrc). Kolu's
     # terminals run on this host now, so agents started there need it.
     "${homeMod}/work/litellm.nix"
-    "${homeMod}/services/omp-agent-distro.nix"
+    flake.inputs.agent-distro.homeManagerModules.default
     "${homeMod}/services/omp-auth-broker-token.nix"
     {
       services.agent-distro.omp.authBroker.serve = {

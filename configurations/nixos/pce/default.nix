@@ -45,7 +45,7 @@ in
   # pureintent/naiveintent; agent-distro prompts without it.
   home-manager.sharedModules = [
     "${homeMod}/work/litellm.nix"
-    "${homeMod}/services/omp-agent-distro.nix"
+    flake.inputs.agent-distro.homeManagerModules.default
     "${homeMod}/services/omp-auth-broker-token.nix"
     {
       services.agent-distro.omp.authBroker.url = "http://pureintent.rooster-blues.ts.net:8765";
