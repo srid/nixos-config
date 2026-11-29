@@ -33,19 +33,6 @@ in
     })
     # LITELLM_API_KEY for Juspay's gateway
     "${homeMod}/work/litellm.nix"
-    ({ config, ... }: {
-      imports = [ "${homeMod}/agenix.nix" ];
-      age.secrets."odu-ci-ssh" = {
-        file = flake.inputs.self + /secrets/odu-ci-ssh.age;
-        path = "${config.home.homeDirectory}/.ssh/odu-ci";
-        mode = "0400";
-      };
-      programs.ssh.extraConfig = ''
-        Match user ci
-          IdentityFile ~/.ssh/odu-ci
-          IdentitiesOnly yes
-      '';
-    })
     flake.inputs.agent-distro.homeManagerModules.default
     "${homeMod}/services/omp-auth-broker-token.nix"
     {
@@ -62,5 +49,5 @@ in
   networking.firewall.allowedTCPPorts = [ 7692 ];
 
   # odu CI lane on the workstation. This host is listed in the lane
-  # inventory (modules/home/cli/odu.nix).
+  # inventory (`ciLanes` in config.nix).
 }

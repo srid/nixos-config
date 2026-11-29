@@ -6,10 +6,8 @@
     isNormalUser = true;
     description = "odu CI lane";
     packages = [ pkgs.just ];
-    openssh.authorizedKeys.keys = [
-      # The dedicated CI key (agenix: `odu-lane-ssh`). No admin key.
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFD3DbMP0DjYFBhlp4ckqyaG4ZW/Pk6Z3y34TDw8abFQ odu-k3s@pureintent"
-    ];
+    # The dedicated CI key (secrets/odu-ci-ssh.age). No admin key.
+    openssh.authorizedKeys.keyFiles = [ ../secrets/odu-ci-ssh.pub ];
   };
   # odu hands CI runs the kolu-r2 substituter and its key; untrusted users
   # ignore both.

@@ -83,7 +83,7 @@ in
     extraSetFlags = [ "--operator=${flake.config.me.username}" ];
   };
 
-  # odu CI lane (modules/home/cli/odu.nix lists ci@croissant). Builders need
+  # odu CI lane (`ciLanes` in config.nix lists croissant). Builders need
   # only SSH access and Nix; reachable over the tailnet like srid.
   users.users.ci.extraGroups = [ "docker" ];
   environment.systemPackages = [ pkgs.git ];

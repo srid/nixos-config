@@ -19,6 +19,14 @@ grant it by device name or by a tag the three carry:
 {"src": ["tag:k8s"], "dst": ["croissant", "naiveintent", "petit", "pce"], "ip": ["tcp:22"]}
 ```
 
+The pod logs in as `ci@<lane>` with the dedicated CI key, `secrets/odu-ci-ssh.age`
+(public half `odu-ci-ssh.pub`), the only key the lanes authorize
+([`k8s/odu-lane.nix`](../../odu-lane.nix)). [`secrets.nix`](secrets.nix) renders
+it into the ssh module's Secret at boot. Lanes (platform and host key) are
+`ciLanes` in [`config.nix`](../../../config.nix); the pod and workstation
+coordinators ([`modules/home/cli/odu.nix`](../../../modules/home/cli/odu.nix))
+both read them.
+
 One process serves the board, its CI runs, and a Nix binary cache; there is no
 separate nginx. The pod uses the host's Nix-built
 [odu](https://github.com/juspay/odu) (master) through the read-only `/nix/store`

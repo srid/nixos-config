@@ -51,13 +51,13 @@ let
     };
   });
   labels = { app = "odu"; };
-  # The lane inventory the daemon reads: one builder, the node it runs on,
-  # reached through the pod network's gateway. The node's LAN address is
-  # rejected by the K3s host guard; the lane's own sshd listens on 10.42.0.1:2222.
-  hostsFile = pkgs.writeText "odu-hosts.json" (builtins.toJSON {
-    x86_64-linux = [ "ci@croissant" "ci@naiveintent" "ci@pce" ];
-    aarch64-darwin = [ "ci@petit" ];
-  });
+  # The CI lanes (config.nix). Each gets an egress Service of its own name
+  # below, so the pod resolves the bare name through cluster DNS.
+  lanes = flake.config.ciLanes;
+  # The lane inventory the daemon reads, by platform.
+  hostsFile = pkgs.writeText "odu-hosts.json" (builtins.toJSON (lib.mapAttrs
+    (_: map (lane: "ci@${lane.name}"))
+    (lib.groupBy (lane: lane.value.system) (lib.attrsToList lanes))));
   # One tailnet egress Service per lane: the pod is not a tailnet member, so
   # these ExternalName Services make each device reachable by a cluster DNS
   # name; the operator's egress proxy does the tailnet leg.
@@ -76,11 +76,7 @@ let
         ports = [{ name = "ssh"; port = 22; protocol = "TCP"; }];
       };
     })
-    [ "croissant" "naiveintent" "petit" "pce" ];
-  # The ssh material the coordinator's ssh child reads: HOME=/tmp, so the
-  # emptyDir is mounted at /tmp/.ssh as well as the brief's /run/odu/ssh.
-  laneSshDir = "/run/odu/ssh";
-  laneSshKeysDir = "/run/odu/ssh-keys";
+    (lib.attrNames lanes);
   image = "busybox:1.36.1@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662";
   app = config.k8s.apps.odu;
   dataMount = { name = "data"; mountPath = "/data"; };
@@ -90,13 +86,6 @@ in
     ../../modules
     ./secrets.nix
   ];
-
-  # The CI lane identity is agenix, not 1Password. K3s applies the decrypted
-  # Secret manifest; the Deployment mounts it as before.
-  age.secrets."odu-lane-ssh" = {
-    file = ../../../secrets/odu-lane-ssh.yaml.age;
-  };
-  services.k3s.manifests.odu-lane-ssh.source = config.age.secrets."odu-lane-ssh".path;
 
   k8s.apps.odu = {
     inherit namespace image;
@@ -109,6 +98,12 @@ in
     packages = [ odu pkgs.cloudflared ];
     hardening.enable = true;
     nix.enable = true;
+    # The lane key (secrets.nix renders the Secret) and each lane's host key,
+    # in HOME/.ssh where the daemon's ssh child reads them.
+    ssh = {
+      enable = true;
+      knownHosts = lib.concatStrings (lib.mapAttrsToList (name: lane: "${name} ${lane.hostKey}\n") lanes);
+    };
     network = {
       allowDNS = true;
       # The board serves; pushes come in through the Tailscale proxy. Outbound
@@ -227,29 +222,6 @@ in
           { name = "r2"; mountPath = r2Dir; }
         ];
       }
-      # The lane's ssh identity lands owner-only where OpenSSH reads it: the
-      # Secret is group-readable through fsGroup, this copy is the 0400 file.
-      {
-        name = "odu-lane-ssh";
-        inherit image;
-        securityContext = app.containerSecurityContext;
-        command = [
-          "/bin/sh"
-          "-ec"
-          ''
-            umask 077
-            cp ${laneSshKeysDir}/config ${laneSshKeysDir}/known_hosts ${laneSshDir}/
-            # OpenSSH rejects the key file without a final newline; normalize it.
-            key=$(cat ${laneSshKeysDir}/id_ed25519)
-            printf '%s\n' "$key" > ${laneSshDir}/id_ed25519
-            chmod 400 ${laneSshDir}/id_ed25519 ${laneSshDir}/config ${laneSshDir}/known_hosts
-          ''
-        ];
-        volumeMounts = [
-          { name = "lane-ssh-keys"; mountPath = laneSshKeysDir; readOnly = true; }
-          { name = "lane-ssh"; mountPath = laneSshDir; }
-        ];
-      }
     ];
     # HOME is /tmp, the hardening module's per-pod emptyDir. The daemon's gate
     # and control socket follow ODU_STATE_DIR, so both live on the PVC beside
@@ -259,9 +231,6 @@ in
       { name = "github-app"; mountPath = githubSecretDir; readOnly = true; }
       { name = "cloudflare"; mountPath = cloudflareSecretDir; readOnly = true; }
       { name = "r2"; mountPath = r2Dir; readOnly = true; }
-      { name = "lane-ssh"; mountPath = laneSshDir; readOnly = true; }
-      # HOME is /tmp, so this is where the ssh child finds its config.
-      { name = "lane-ssh"; mountPath = "/tmp/.ssh"; readOnly = true; }
     ];
     volumes = [
       { name = "data"; persistentVolumeClaim.claimName = "odu-data"; }
@@ -287,14 +256,6 @@ in
         };
       }
       { name = "r2"; emptyDir.medium = "Memory"; }
-      {
-        name = "lane-ssh-keys";
-        secret = {
-          secretName = "odu-lane-ssh-agenix";
-          defaultMode = 288; # 0440: readable through the pod's fsGroup.
-        };
-      }
-      { name = "lane-ssh"; emptyDir = { }; }
     ];
     # The tailscale module's ingress rule admits only the proxy; Prometheus in
     # its own namespace scrapes this pod directly over the Service.
