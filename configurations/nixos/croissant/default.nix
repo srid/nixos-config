@@ -88,7 +88,6 @@ in
   users.users.ci = {
     extraGroups = [ "docker" ];
     openssh.authorizedKeys.keys = [
-      flake.config.me.sshKey
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEnWriRB3c/G+O4/N5ALnOQBdBTp9LeGC6HNYTZCCGS2 srid@pureintent"
     ];
   };

@@ -1,4 +1,4 @@
-{ flake, lib, pkgs, ... }:
+{ flake, lib, ... }:
 
 let
   inherit (flake) inputs;
@@ -11,7 +11,6 @@ in
 
   imports = [
     self.nixosModules.default
-    (self + /k8s/odu-lane.nix)
     (self + /modules/nixos/cache.nix)
     ./configuration.nix
     ./kolu.nix
@@ -47,29 +46,6 @@ in
 
   services.openssh.enable = true;
   services.tailscale.enable = true;
-
-  # odu CI lane, as on croissant. Builders need only SSH access and Nix; the
-  # odu cache in the K3s pod on this host is a separate thing and does not use
-  # this user. This host is listed in the lane inventory
-  # (modules/home/cli/odu.nix).
-  users.users.ci.openssh.authorizedKeys.keys = [
-    flake.config.me.sshKey
-    # srid on this very host, for lanes started here.
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEnWriRB3c/G+O4/N5ALnOQBdBTp9LeGC6HNYTZCCGS2 srid@pureintent"
-  ];
-  # A dedicated sshd for the odu CI lane. The K3s host guard (k8s/network.nix)
-  # rejects pod traffic to every host port except 6443/10250/2222, so the lane
-  # dials this one on the pod network's gateway (10.42.0.1) instead of the
-  # host's port 22. Only `ci` may log in, and only by key.
-  systemd.services.sshd-odu-lane = {
-    description = "sshd for the odu CI lane";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
-    serviceConfig = {
-      ExecStart = "${pkgs.openssh}/bin/sshd -D -e -p 2222 -o ListenAddress=10.42.0.1 -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o AllowUsers=ci -o PidFile=/run/sshd-odu-lane.pid";
-      Restart = "on-failure";
-    };
-  };
 
   # tailscaled installs its rules via iptables-nft, which live in a different
   # table from the nftables firewall incus requires.

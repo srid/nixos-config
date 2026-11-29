@@ -50,5 +50,4 @@ in
 
   # odu CI lane on the workstation. This host is listed in the lane
   # inventory (modules/home/cli/odu.nix).
-  users.users.ci.openssh.authorizedKeys.keys = [ flake.config.me.sshKey ];
 }
