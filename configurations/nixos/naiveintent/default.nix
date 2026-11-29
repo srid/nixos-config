@@ -33,6 +33,19 @@ in
     })
     # LITELLM_API_KEY for Juspay's gateway
     "${homeMod}/work/litellm.nix"
+    ({ config, ... }: {
+      imports = [ "${homeMod}/agenix.nix" ];
+      age.secrets."odu-ci-ssh" = {
+        file = flake.inputs.self + /secrets/odu-ci-ssh.age;
+        path = "${config.home.homeDirectory}/.ssh/odu-ci";
+        mode = "0400";
+      };
+      programs.ssh.extraConfig = ''
+        Match user ci
+          IdentityFile ~/.ssh/odu-ci
+          IdentitiesOnly yes
+      '';
+    })
     flake.inputs.agent-distro.homeManagerModules.default
     "${homeMod}/services/omp-auth-broker-token.nix"
     {

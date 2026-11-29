@@ -91,6 +91,13 @@ in
     ./secrets.nix
   ];
 
+  # The CI lane identity is agenix, not 1Password. K3s applies the decrypted
+  # Secret manifest; the Deployment mounts it as before.
+  age.secrets."odu-lane-ssh" = {
+    file = ../../../secrets/odu-lane-ssh.yaml.age;
+  };
+  services.k3s.manifests.odu-lane-ssh.source = config.age.secrets."odu-lane-ssh".path;
+
   k8s.apps.odu = {
     inherit namespace image;
     home = "/tmp";
@@ -232,8 +239,7 @@ in
           ''
             umask 077
             cp ${laneSshKeysDir}/config ${laneSshKeysDir}/known_hosts ${laneSshDir}/
-            # OpenSSH rejects the key file without a final newline, and
-            # 1Password stores id_ed25519 without one.
+            # OpenSSH rejects the key file without a final newline; normalize it.
             key=$(cat ${laneSshKeysDir}/id_ed25519)
             printf '%s\n' "$key" > ${laneSshDir}/id_ed25519
             chmod 400 ${laneSshDir}/id_ed25519 ${laneSshDir}/config ${laneSshDir}/known_hosts
@@ -284,7 +290,7 @@ in
       {
         name = "lane-ssh-keys";
         secret = {
-          secretName = "odu-lane-ssh";
+          secretName = "odu-lane-ssh-agenix";
           defaultMode = 288; # 0440: readable through the pod's fsGroup.
         };
       }

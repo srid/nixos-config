@@ -25,6 +25,10 @@ in
   "hackage-password.age".publicKeys = users ++ systems;
   "juspay-anthropic-api-key.age".publicKeys = users ++ systems ++ [ kolu-bot ];
   "omp-auth-broker-token.age".publicKeys = users ++ systems ++ [ kolu-bot ];
+  # CI lane SSH identity (Kubernetes Secret manifest) for odu.
+  "odu-lane-ssh.yaml.age".publicKeys = users ++ systems;
+  # The same dedicated CI key for workstation SSH clients such as naiveintent.
+  "odu-ci-ssh.age".publicKeys = users;
   "oauth2-proxy.env.age".publicKeys = users ++ systems ++ [ kolu-bot ];
   "beszel-agent-key.age".publicKeys = users ++ systems;
   # Wi-Fi PSK consumed by NetworkManager's declarative profile on pureintent.
