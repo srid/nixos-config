@@ -10,10 +10,11 @@
 
 let
   # The engines olai may seat, as packages. agent-distro pins OpenCode 2's
-  # build — the wire olai reads — and `services.olai.agents` turns it into the
-  # unit's `OLAI_AGENT_PATH`; nothing lands in the user profile, so a shell's
-  # `opencode` is untouched.
+  # build — the wire olai reads — and provides the Antigravity CLI (`agy`).
+  # `services.olai.agents` turns them into the unit's `OLAI_AGENT_PATH`;
+  # nothing lands in the user profile, so a shell's `opencode` is untouched.
   inherit (flake.inputs.agent-distro.harnesses.${pkgs.stdenv.hostPlatform.system})
+    agy
     opencode;
 in
 {
@@ -25,7 +26,10 @@ in
     host = "127.0.0.1";
     port = flake.inputs.olai.lib.defaultPort; # 7714
     environmentFile = config.onepassword.envFiles.olai.path;
-    agents = [ opencode ];
+    agents = [
+      opencode
+      agy
+    ];
   };
 
   onepassword = {
