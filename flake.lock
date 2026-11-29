@@ -312,11 +312,11 @@
         "bun2nix": "bun2nix"
       },
       "locked": {
-        "lastModified": 1789392616,
-        "narHash": "sha256-JyR6Yaqtq8h1U4dy3+hdQhEpQK8ClkNIvnVGSMXsTM8=",
+        "lastModified": 1795910614,
+        "narHash": "sha256-Ve7n6wil6FIx0DrIWQEkHQ2F0luTiEAzoef+F+OvYsw=",
         "owner": "srid",
         "repo": "drishti",
-        "rev": "20c356db2148ade1b6dd88cfe46a8e439e430906",
+        "rev": "56aae3e46cbfe366da9fa1d3772688a035f8d08c",
         "type": "github"
       },
       "original": {
@@ -895,16 +895,16 @@
     },
     "kolu": {
       "locked": {
-        "lastModified": 1795615994,
-        "narHash": "sha256-G76AOgf1MUvMWI7jtWg3fOr9SYqySyrOOC61xzbl3Y0=",
+        "lastModified": 1795909936,
+        "narHash": "sha256-A6rDzkybHOI0B7hIoDCtt6+q33FHoT1zAcFyV6T6s1g=",
         "owner": "juspay",
         "repo": "kolu",
-        "rev": "dde556ed88a0fada53922724d8b71d7ca9fc8565",
+        "rev": "8e0e2929dffe1d60262923561bbbea20f0eb8d9c",
         "type": "github"
       },
       "original": {
         "owner": "juspay",
-        "ref": "pull/2439/head",
+        "ref": "pull/2438/head",
         "repo": "kolu",
         "type": "github"
       }
@@ -1150,11 +1150,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794042290,
-        "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
+        "lastModified": 1795546490,
+        "narHash": "sha256-fD1nLSQM8tFob51/thCOr49JIAIjoqybAY27/+hwZQI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "rev": "58d0d3e9d527ca7263be6a45d1f86eacdc700dab",
         "type": "github"
       },
       "original": {
@@ -1330,15 +1330,16 @@
         "bun2nix": "bun2nix_3"
       },
       "locked": {
-        "lastModified": 1795572535,
-        "narHash": "sha256-0Tyb6rcbjTHc0XrIbNz/Wm7bBm6XkvOY8v2sM1xrxjs=",
+        "lastModified": 1795955860,
+        "narHash": "sha256-qg0q9kICIfVt22/D6T1z4OaaNJjd3Nms641HzHZV/7c=",
         "owner": "juspay",
         "repo": "olai",
-        "rev": "0a53b14ab1f7cc5e879be842ea5f6b71f5bc5763",
+        "rev": "70564113b6d757ef2feb9be7db63a0ae135ff9fc",
         "type": "github"
       },
       "original": {
         "owner": "juspay",
+        "ref": "pull/745/head",
         "repo": "olai",
         "type": "github"
       }
