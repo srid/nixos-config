@@ -49,5 +49,5 @@ in
   networking.firewall.allowedTCPPorts = [ 7692 ];
 
   # odu CI lane on the workstation. This host is listed in the lane
-  # inventory (modules/home/cli/odu.nix).
+  # inventory (`ciLanes` in config.nix).
 }

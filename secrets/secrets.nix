@@ -25,6 +25,9 @@ in
   "hackage-password.age".publicKeys = users ++ systems;
   "juspay-anthropic-api-key.age".publicKeys = users ++ systems ++ [ kolu-bot ];
   "omp-auth-broker-token.age".publicKeys = users ++ systems ++ [ kolu-bot ];
+  # The dedicated CI lane key: odu's pod (pureintent) and workstation clients.
+  # Public half: odu-ci-ssh.pub.
+  "odu-ci-ssh.age".publicKeys = users ++ systems;
   "oauth2-proxy.env.age".publicKeys = users ++ systems ++ [ kolu-bot ];
   "beszel-agent-key.age".publicKeys = users ++ systems;
   # Wi-Fi PSK consumed by NetworkManager's declarative profile on pureintent.

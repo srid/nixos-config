@@ -83,14 +83,9 @@ in
     extraSetFlags = [ "--operator=${flake.config.me.username}" ];
   };
 
-  # odu CI lane (modules/home/cli/odu.nix lists ci@croissant). Builders need
+  # odu CI lane (`ciLanes` in config.nix lists croissant). Builders need
   # only SSH access and Nix; reachable over the tailnet like srid.
-  users.users.ci = {
-    extraGroups = [ "docker" ];
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEnWriRB3c/G+O4/N5ALnOQBdBTp9LeGC6HNYTZCCGS2 srid@pureintent"
-    ];
-  };
+  users.users.ci.extraGroups = [ "docker" ];
   environment.systemPackages = [ pkgs.git ];
 
   # netbird-local runs as srid's user unit, and this box is headless: the user

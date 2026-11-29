@@ -31,5 +31,16 @@ in
     me = lib.mkOption {
       type = userSubmodule;
     };
+    ciLanes = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.submodule {
+        options = {
+          system = lib.mkOption { type = lib.types.str; };
+          hostKey = lib.mkOption { type = lib.types.str; };
+        };
+      });
+      description = ''
+        odu CI lanes by tailnet name: their platform and SSH host key.
+      '';
+    };
   };
 }
