@@ -2,7 +2,7 @@
 
 {
   services.deskflow = {
-    enable = true;
+    enable = false;
     settings = {
       computer_gossamer = {
         halfDuplexCapsLock = false;
