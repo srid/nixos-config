@@ -1,0 +1,34 @@
+# PlatformIO commands for the Guition ESP32-S3-4848S040 wall panel.
+# Run from anywhere: `just -f devices/esp32-s3-4in-86box/justfile build`.
+project := justfile_directory()
+port := env('ESPPORT', '/dev/ttyUSB0')
+pio := 'nix shell nixpkgs#platformio -c pio'
+
+# Build the firmware
+build:
+    {{pio}} run -d {{project}}
+
+# Build and flash over the CH340 (460800 baud; 921600 corrupts)
+flash:
+    {{pio}} run -d {{project}} -t upload
+
+# Reset into flash-boot mode and stream the serial console
+monitor:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    P=$(nix build --no-link --print-out-paths nixpkgs#python3Packages.pyserial)
+    PYTHONPATH=$(ls -d "$P"/lib/python3*/site-packages) \
+        python3 {{project}}/monitor.py {{port}} 115200
+
+# Regenerate assets/testcard.rgb565 from assets/testcard.png
+asset:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    P=$(nix build --no-link --print-out-paths nixpkgs#python3Packages.pillow)
+    PYTHONPATH=$(ls -d "$P"/lib/python3*/site-packages) \
+        python3 {{project}}/tools/png_to_rgb565.py \
+            {{project}}/assets/testcard.png {{project}}/assets/testcard.rgb565
+
+# Remove build artifacts
+clean:
+    {{pio}} run -d {{project}} -t clean
