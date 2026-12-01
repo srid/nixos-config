@@ -142,7 +142,7 @@ Arduino_ESP32RGBPanel *rgbpanel = new Arduino_ESP32RGBPanel(
     4, 5, 6, 7, 15,             /* B0..B4 */
     1, 10, 8, 50,               /* hsync polarity, fp, pw, bp */
     1, 10, 8, 20,               /* vsync polarity, fp, pw, bp */
-    14000 /* PCLK Hz */);
+    12000 /* PCLK Hz; 14 MHz made the panel shimmer */);
 
 Arduino_RGB_Display *gfx = new Arduino_RGB_Display(
     480, 480, rgbpanel, 0 /* rotation */, true /* auto_flush */,

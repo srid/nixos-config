@@ -87,7 +87,11 @@ framework, not a language choice within this one.
 
 Current `src/main.cpp`: ST7701 RGB panel through Arduino_GFX, GT911 polled on I²C, and LVGL 8.4
 rendering a generated test-card image, a tap counter, and an animated dot. LVGL flushes ~60
-partial-band updates/s here (PCLK 14 MHz, 16 ms refresh period, two 480×40 draw buffers in PSRAM).
+partial-band updates/s here (16 ms refresh period, two 480×40 draw buffers in PSRAM).
+
+**Open issue (2026-11-30):** the panel shakes periodically. PCLK 14 MHz made it worse and was
+reverted to 12 MHz, but the shaking persists. Not yet root-caused; suspects are power (it is on a
+display-hub port), partial-band flushes racing the RGB scanout, and timing/porch tuning.
 The chosen shape is a **standalone LVGL UI**; Home Assistant integration stays out of scope until the
 UI itself is worth wiring up.
 
@@ -177,6 +181,8 @@ partition from the previous firmware; harmless.)
 - ST7701 needs its exact init sequence; wrong init = black screen. Some init sequences render
   inverted colors — send `0x20` (INVOFF) afterwards.
 - Backlight PWM at 20 kHz does not start on this board; use 1 kHz or plain HIGH.
+- PCLK 14 MHz makes the panel shimmer/jitter; 12 MHz is better but the panel still shakes
+  periodically. Open investigation.
 - GPIO0 and GPIO3 are RGB data lines and strapping pins; do not repurpose.
 - LVGL 8.4 is the least troublesome version here; LVGL 9 needs `SPIRAM_MALLOC_ALWAYSINTERNAL=0`.
 
@@ -189,7 +195,10 @@ partition from the previous firmware; harmless.)
 - [x] Display an embedded RGB565 image.
 - [x] GT911 touch: raw I²C polling, calibrated against the panel.
 - [x] LVGL 8.4 page with a pointer indev on the GT911 (tap counter + animated dot).
-- [x] Frame rate: PCLK 12 → 14 MHz, refresh period 30 → 16 ms (~33 → ~60 band flushes/s).
+- [x] Frame rate: LVGL refresh period 30 → 16 ms (~33 → ~60 band flushes/s); PCLK stays 12 MHz
+      because 14 MHz shimmers.
+- [ ] Root-cause the periodic panel shake: powered USB port vs hub, partial-band flush during
+      scanout (try full-screen draw buffer / `full_refresh`), LCD porch timing, lower PCLK.
 - [x] Final shape: standalone LVGL UI (no Home Assistant integration for now).
 
 Open follow-ups if the UI grows: full-screen draw buffer instead of 480×40 bands, and touch
