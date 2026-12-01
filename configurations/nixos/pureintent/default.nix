@@ -70,6 +70,9 @@ in
     # LITELLM_API_KEY for Juspay's gateway (agenix → ~/.bashrc). Kolu's
     # terminals run on this host now, so agents started there need it.
     "${homeMod}/work/litellm.nix"
+    # odu as a local coordinator: the CI lane inventory and the dedicated key
+    # for `ci@<lane>` (config.nix's ciLanes).
+    "${homeMod}/cli/odu.nix"
     flake.inputs.agent-distro.homeManagerModules.default
     "${homeMod}/services/omp-auth-broker-token.nix"
     {
