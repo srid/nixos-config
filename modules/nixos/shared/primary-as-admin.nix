@@ -16,7 +16,7 @@
         shell = if isLinux then pkgs.bash else pkgs.zsh;
       } // lib.optionalAttrs isLinux {
         isNormalUser = lib.mkDefault true;
-        extraGroups = [ "networkmanager" "wheel" ];
+        extraGroups = [ "networkmanager" "wheel" "dialout" ];
       };
     };
 
