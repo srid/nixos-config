@@ -312,11 +312,11 @@
         "bun2nix": "bun2nix"
       },
       "locked": {
-        "lastModified": 1795910614,
-        "narHash": "sha256-Ve7n6wil6FIx0DrIWQEkHQ2F0luTiEAzoef+F+OvYsw=",
+        "lastModified": 1796048604,
+        "narHash": "sha256-6wjxhUhTi9yO3MDXE85RHc8c1ZXcqX6+kLs4Frs4UrM=",
         "owner": "srid",
         "repo": "drishti",
-        "rev": "56aae3e46cbfe366da9fa1d3772688a035f8d08c",
+        "rev": "35205645aaf69b47e8733069ab6a753a58f3e3ab",
         "type": "github"
       },
       "original": {
