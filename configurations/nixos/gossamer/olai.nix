@@ -4,19 +4,11 @@
 #
 # Everything about serving comes from olai's own module options; the additions
 # are the mail client's environment file (resolved from 1Password by
-# `modules/home/services/onepassword.nix`), the ordering that guarantees it
-# exists first, and OpenCode on the agent search path.
-{ config, flake, lib, pkgs, ... }:
+# `modules/home/services/onepassword.nix`) and the ordering that guarantees it
+# exists first. Agents are not pinned: olai downloads each one the first time a
+# conversation with it starts.
+{ config, flake, lib, ... }:
 
-let
-  # The engines olai may seat, as packages. agent-distro pins OpenCode 2's
-  # build — the wire olai reads — and provides the Antigravity CLI (`agy`).
-  # `services.olai.agents` turns them into the unit's `OLAI_AGENT_PATH`;
-  # nothing lands in the user profile, so a shell's `opencode` is untouched.
-  inherit (flake.inputs.agent-distro.harnesses.${pkgs.stdenv.hostPlatform.system})
-    agy
-    opencode;
-in
 {
   imports = [ flake.inputs.olai.homeManagerModules.default ];
 
@@ -26,10 +18,6 @@ in
     host = "127.0.0.1";
     port = flake.inputs.olai.lib.defaultPort; # 7714
     environmentFile = config.onepassword.envFiles.olai.path;
-    agents = [
-      opencode
-      agy
-    ];
   };
 
   onepassword = {
