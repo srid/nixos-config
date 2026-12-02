@@ -1,4 +1,11 @@
+{ flake, ... }:
 {
+  imports = [ flake.inputs.linux-omarchy-nix.nixosModules.tuning ];
+
+  # Omarchy's power tuning lives in the kernel input so it can move on its own
+  # schedule; this file only owns the machine's desktop policy.
+  omarchy.tuning.enable = true;
+
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 

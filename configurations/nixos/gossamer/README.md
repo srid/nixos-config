@@ -51,7 +51,10 @@ and left-drag moves windows. Click a window to return to it.
   that connector assumption when changing cables, docks, or monitors.
 - **Sleep:** in Niri, idle locks after 10 minutes, blanks screens after 11, and
   suspends after 30, subject to idle inhibitors. Lid close suspends unless docked;
-  the session locks before sleep. Plasma has its own power settings.
+  the session locks before sleep. Plasma has its own power settings. The AC/battery
+  state selects the performance or balanced profile, and intel-lpmd manages
+  Panther Lake's low-power states and EPP/EPB. Both come from `linux-omarchy-nix`'s
+  tuning module.
 - **Screenshots:** press Print, select an area, then Space to capture or Esc to
   cancel. Files go to `~/Pictures/Screenshots/`. Without a Print key, run
   `niri msg action screenshot`.
@@ -88,13 +91,13 @@ update it with `flatpak update --user com.nvidia.geforcenow`.
 
 | Feature | Configuration |
 | --- | --- |
-| Boot and storage | UEFI/systemd-boot, encrypted ext4 root and swap, latest nixpkgs kernel |
+| Boot and storage | Omarchy 7.3.6 kernel, UEFI/systemd-boot, encrypted ext4 root and swap |
 | Intel hardware | Microcode, NPU, Xe graphics, hardware video acceleration, Dell Adaptive charging |
 | Keyboard backlight | Dell firmware ambient-light mode; retains the input triggers and idle timeout |
-| Speakers | Kernel GPIO backport prevents the camera driver claiming amplifier pins ([issue](https://github.com/thesofproject/sof/issues/11152)) |
-| Built-in camera | Intel IPU7 hardware ISP with OV08X40 tuning; upright 3840×2160 V4L2 feed for browsers; Omarchy HAL patches |
+| Speakers | Linux 7.3.6's intel_cvs driver gets the wake IRQ without claiming the CS35L57 speaker-ID GPIO ([issue](https://github.com/thesofproject/sof/issues/11152)) |
+| Built-in camera | Intel IPU7 hardware ISP with OV08X40 tuning; Omarchy's HAL/ISP revisions are packaged in `linux-omarchy-nix`, and the relay exposes an upright 3840×2160 V4L2 feed to browsers |
 | Studio Display | Bolt authorization and `asdbctl` brightness controls; enroll with `boltctl` once. Audio automatically prefers the display over laptop speakers while connected; a manual output selection overrides this. |
-| Connectivity | NetworkManager, Bluetooth powered on at boot, Tailscale with tray autostart |
+| Connectivity | NetworkManager, Bluetooth powered on at boot, Tailscale with tray autostart; iwlwifi EHT disabled so the BE211 falls back to Wi-Fi 6 |
 
 Home Manager supplies the workstation tools, including `gh`, 1Password, and
 vanilla Codex/Claude launchers using personal authentication. The work jumphost
@@ -110,7 +113,8 @@ Serve provides HTTPS within the tailnet, not Funnel.
 
 | Location | Owns |
 | --- | --- |
-| `default.nix` | Host composition and workstation apps |
+| `linux-omarchy-nix` (flake input) | Omarchy kernel, camera/power package revisions, and the tuning module |
+| `default.nix` | Host composition, the Omarchy overlay, and workstation apps |
 | `configuration.nix`, `hardware-configuration.nix` | Base system, boot, disks, state version |
 | `audio.nix` | Shared PipeWire audio setup; output preferences live with each device |
 | `geforce-now.nix` | Flatpak support and official GeForce NOW installation |

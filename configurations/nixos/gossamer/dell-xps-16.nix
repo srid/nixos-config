@@ -1,12 +1,17 @@
 # Dell XPS 16 DA16260 (2026), Intel Panther Lake.
 { flake, ... }:
-
 {
   imports = [ flake.inputs.nixos-hardware.nixosModules.common-gpu-intel ];
+
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
   };
+
+  # iwlwifi's EHT RX path drops BE200/BE211 links to MCS 0/NSS 1 once Wi-Fi 7
+  # is negotiated. Omarchy 4.6 falls back to HE (Wi-Fi 6) on this exact laptop;
+  # remove when Intel fixes the firmware/driver.
+  boot.extraModprobeConfig = "options iwlwifi disable_11be=Y";
 
   hardware.intelgpu = {
     # Panther Lake uses Xe rather than the module's default i915 driver.
@@ -58,16 +63,4 @@
     '';
   };
 
-  # Linux 7.2.7's intel_cvs camera driver claims the GPIO used by all four
-  # CS35L57 speaker amplifiers, preventing the ALSA sound card from appearing.
-  # Backport the upstream fix instead of disabling the camera driver.
-  # https://github.com/thesofproject/sof/issues/11152
-  # https://lore.kernel.org/linux-media/20260913133017.624919-1-junjie.cao@intel.com/
-  # Remove this backport once the selected kernel includes the upstream fix.
-  boot.kernelPatches = [
-    {
-      name = "intel-cvs-wake-irq";
-      patch = ./intel-cvs-wake-irq.patch;
-    }
-  ];
 }

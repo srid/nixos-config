@@ -8,6 +8,9 @@ in
 {
   nixos-unified.sshTarget = "srid@gossamer";
 
+  # Omarchy's camera/power package revisions live in the kernel input.
+  nixpkgs.overlays = [ flake.inputs.linux-omarchy-nix.overlays.default ];
+
   imports = [
     self.nixosModules.default
     ./configuration.nix
