@@ -2,64 +2,9 @@
 # https://github.com/omacom/omarchy-pkgs/pull/418
 { pkgs, lib, ... }:
 {
-  nixpkgs.overlays = [
-    (
-      final: prev:
-      let
-        omarchyPatch =
-          path: hash:
-          prev.fetchurl {
-            url = "https://raw.githubusercontent.com/omacom/omarchy-pkgs/59732a3e6fc5f158360b480ad38f479faf1f3677/pkgbuilds/${path}";
-            inherit hash;
-          };
-      in
-      {
-        # Match the binary image-processing libraries to Omarchy's HAL revision.
-        ipu7-camera-bins = prev.ipu7-camera-bins.overrideAttrs (_: {
-          version = "omarchy-403c67d";
-          src = prev.fetchFromGitHub {
-            owner = "intel";
-            repo = "ipu7-camera-bins";
-            rev = "403c67db6b279dd02752f11db6a34552f31a3ac5";
-            hash = "sha256-Sj1jBOOegTk8tdmDN06MYEa7KmutnfSb5AEhXhoQkSc=";
-          };
-        });
-        ipu75xa-camera-hal =
-          (prev.ipu75xa-camera-hal.override {
-            ipu7-camera-bins = final.ipu7-camera-bins;
-          }).overrideAttrs
-            (old: {
-              version = "omarchy-b1f6ebe";
-              src = prev.fetchFromGitHub {
-                owner = "intel";
-                repo = "ipu7-camera-hal";
-                rev = "b1f6ebef12111fb5da0133b144d69dd9b001836c";
-                hash = "sha256-fz3ALh2F57NWYU6D1XuKfAzES2754GfZr1xQBwfkG3U=";
-              };
-              # Linux 7.2 inserts Intel CVS between the sensor and IPU7. The HAL
-              # must route through that bridge and configure both of its pads.
-              patches = (old.patches or [ ]) ++ [
-                (omarchyPatch "intel-ipu7-camera/0005-camhal-MediaControl-route-through-Intel-CVS-bridge.patch" "sha256-RoXRaI3RcEUc3VjOjLJYIBL7Mu1MTIkgagCy79fgf0g=")
-                (omarchyPatch "intel-ipu7-camera/0006-camhal-ipu75xa-ov08x40-Intel-CVS-formats.patch" "sha256-wyZHihTekMmPfaGxdJZ6VS6dGxSHkTHOoGIyxorqhqE=")
-              ];
-            });
-        # Omarchy's idle-reset fix lets successive browser sessions reopen the
-        # loopback camera without leaving the hardware pipeline running idle.
-        v4l2-relayd = prev.v4l2-relayd.overrideAttrs (old: {
-          version = "0.2.0";
-          src = prev.fetchurl {
-            url = "https://gitlab.com/vicamo/v4l2-relayd/-/archive/upstream/0.2.0/v4l2-relayd-upstream-0.2.0.tar.gz";
-            sha256 = "0c063edf18dcc6edcdef46e695128cfc2b2d60964ea8538c7e79a2454310c53d";
-          };
-          patchFlags = [ "-p0" ];
-          patches = (old.patches or [ ]) ++ [
-            (omarchyPatch "v4l2-relayd/0001-reset-output-on-idle.patch" "sha256-B3IqhwjO1I0tuVdfPq5bEmaGjSWdJgY14G6aELrd7Hg=")
-            (omarchyPatch "v4l2-relayd/0002-escape-optional-splashsrc-expansion.patch" "sha256-PLiQVq8nbu16Rd/JZDXo5IVY5OEcllYDYNRtYxscC2w=")
-          ];
-        });
-      }
-    )
-  ];
+  # Omarchy's camera HAL, binary tuning, and relay revisions are packaged in
+  # the kernel input; this file keeps only the machine-specific wiring.
+  # The overlay is applied once in default.nix.
 
   # Nixpkgs' PSYS driver already includes Omarchy's bus-registration fix.
   # Keep the in-tree ISYS/CVS drivers and the speaker GPIO fix in dell-xps-16.nix.
