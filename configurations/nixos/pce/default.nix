@@ -11,7 +11,8 @@ in
 {
   # DHCP address on the LAN; switch to `srid@pce` once MagicDNS/tailnet
   # resolves the hostname.
-  nixos-unified.sshTarget = "srid@192.168.2.56";
+  # nixos-unified.sshTarget = "srid@192.168.2.56";
+  nixos-unified.sshTarget = "srid@pce";
 
   imports = [
     self.nixosModules.default
