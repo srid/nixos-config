@@ -5,7 +5,10 @@
   users.users.ci = {
     isNormalUser = true;
     description = "odu CI lane";
-    packages = [ pkgs.just ];
+    packages = [
+      pkgs.git
+      pkgs.just
+    ];
     # The dedicated CI key (secrets/odu-ci-ssh.age). No admin key.
     openssh.authorizedKeys.keyFiles = [ ../secrets/odu-ci-ssh.pub ];
   };
