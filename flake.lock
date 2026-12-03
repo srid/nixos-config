@@ -312,11 +312,11 @@
         "bun2nix": "bun2nix"
       },
       "locked": {
-        "lastModified": 1796048604,
-        "narHash": "sha256-6wjxhUhTi9yO3MDXE85RHc8c1ZXcqX6+kLs4Frs4UrM=",
+        "lastModified": 1796307701,
+        "narHash": "sha256-vdAb1ttyoQx5lg9/AcXsMd9XtrwKyTeRZ4a9FiYCAY4=",
         "owner": "srid",
         "repo": "drishti",
-        "rev": "35205645aaf69b47e8733069ab6a753a58f3e3ab",
+        "rev": "b53321916da69c0fea662aa2984c0254a29a4ffb",
         "type": "github"
       },
       "original": {
@@ -895,16 +895,16 @@
     },
     "kolu": {
       "locked": {
-        "lastModified": 1796219548,
-        "narHash": "sha256-4c8XQm7pjh8nAkrMt9XzyLhRn9dzPl0QLeWeBnOBf08=",
+        "lastModified": 1796310393,
+        "narHash": "sha256-fdCIkhDgS1LTVF+VxqTQM28nc8eMEmgWv38Ili5Qb6w=",
         "owner": "juspay",
         "repo": "kolu",
-        "rev": "34afabaeee302453c17166c0a643d08488c4a1f5",
+        "rev": "9765170ff4975c5e829b583f3e025b494d6bc38c",
         "type": "github"
       },
       "original": {
         "owner": "juspay",
-        "ref": "pull/2457/head",
+        "ref": "pull/2466/head",
         "repo": "kolu",
         "type": "github"
       }
@@ -1330,16 +1330,15 @@
         "bun2nix": "bun2nix_3"
       },
       "locked": {
-        "lastModified": 1796205007,
-        "narHash": "sha256-i0PllS50jUGTl0edfSKlWvpWiJRTJAu6p0xRiTu0Ryk=",
+        "lastModified": 1796330031,
+        "narHash": "sha256-33BYk8kyVTEPRGmWswPjMQxxaX9fDWs7A6pG7S7Zl4k=",
         "owner": "juspay",
         "repo": "olai",
-        "rev": "3f4d1f46b91e4633ff3325268f82caa1c774513a",
+        "rev": "0d45489786136f17ca1168ebcd8c7ea1c01da379",
         "type": "github"
       },
       "original": {
         "owner": "juspay",
-        "ref": "pull/754/head",
         "repo": "olai",
         "type": "github"
       }
