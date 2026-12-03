@@ -48,6 +48,6 @@ in
 
   networking.firewall.allowedTCPPorts = [ 7692 ];
 
-  # odu CI lane on the workstation. This host is listed in the lane
-  # inventory (`ciLanes` in config.nix).
+  # odu CI lane on the workstation. It is not listed in `ciLanes` in
+  # config.nix, so odu does not target it until it is added back.
 }

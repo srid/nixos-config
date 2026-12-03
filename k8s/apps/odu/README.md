@@ -16,7 +16,7 @@ and the Machines view shows every lane unreachable. In the tailnet policy file,
 grant it by device name or by a tag the three carry:
 
 ```json
-{"src": ["tag:k8s"], "dst": ["croissant", "naiveintent", "petit", "pce"], "ip": ["tcp:22"]}
+{"src": ["tag:k8s"], "dst": ["croissant", "petit", "pce"], "ip": ["tcp:22"]}
 ```
 
 The pod logs in as `ci@<lane>` with the dedicated CI key, `secrets/odu-ci-ssh.age`
