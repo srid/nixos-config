@@ -24,7 +24,11 @@ in
   imports = [ ./hardware-configuration.nix ];
 
   boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 4;
+  # Ten entries: enough to step back past a run of same-day activations to a
+  # known-good boot (on 2026-12-05 four covered only that morning's). Each
+  # distinct kernel + initrd costs ~60 MB on the 1 GB ESP, so ten fits even
+  # if every generation carried its own.
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = kernelPackages;
 
