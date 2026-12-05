@@ -14,26 +14,29 @@
 # warnings on the Thunderbolt teardown path (xhci_pci_remove → pci_disable_device,
 # drivers/pci/pci.c:2198), and rebooting on those would be worse than the freeze.
 {
-  # kdump: the 2026-11-16 crash panicked (28 s from the last journal write to
-  # the next boot, matching panic=30) yet wrote no pstore record, so the dmesg
-  # that would name the fault was lost. Reserve memory and pre-load the running
-  # kernel + initrd as a crash kernel at every boot: a panic — including the
-  # lockup panics above, and nmi_watchdog=panic which this module adds —
-  # kexecs into it with the dead kernel's memory at /proc/vmcore instead of
-  # rebooting blind. The crash boot lands in a rescue shell
-  # (`boot.shell_on_fail`); save the dump before rebooting, e.g.
-  # `cp /proc/vmcore /var/crash/vmcore-$(date +%s)`, or
-  # `makedumpfile -l /proc/vmcore /var/crash/vmcore` to skip free pages.
-  boot.crashDump = {
-    enable = true;
-    reservedMemory = "256M";
-  };
+  # No kdump. It was on from 2026-11-16 (that crash panicked yet left no pstore
+  # record) to preload a crash kernel and keep the dead kernel's memory at
+  # /proc/vmcore. It never yielded a dump, and on 2026-12-05 it made things
+  # worse: a boot-time oops (list_del corruption as intel_ipu7_isys loaded,
+  # right after an EC death) kexec'd into the crash kernel, which showed
+  # nothing on screen and left a second pstore record 26 s later — a blank
+  # screen across reboots instead of panic=30 bringing the machine back. The
+  # journal (5 s sync below) caught that oops whole anyway. Lockups still
+  # panic via the hard/softlockup_panic sysctls, which cover kdump's
+  # nmi_watchdog=panic and softlockup_panic=1 kernel params.
+  boot.crashDump.enable = false;
 
   boot.kernel.sysctl = {
     "kernel.panic_on_oops" = 1;
     "kernel.panic" = 30;
     "kernel.hardlockup_panic" = 1;
     "kernel.softlockup_panic" = 1;
+    # Full Magic SysRq (NixOS default 16 = sync only). The 2026-12-05 freeze
+    # was niri hanging with the kernel alive: no oops, no lockup, no xe
+    # timeout, so none of the panics above fired. Alt+PrtScr+W dumps blocked
+    # tasks (does niri's stack sit in xe/drm/dma_fence or its own code?) into
+    # the journal; then Alt+PrtScr+S, U, B for a clean reboot, not a power-off.
+    "kernel.sysrq" = 1;
   };
 
   # An unclean power loss keeps only what journald fsynced; the default
