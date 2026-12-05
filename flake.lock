@@ -933,11 +933,11 @@
         "omarchy-pkgs": "omarchy-pkgs"
       },
       "locked": {
-        "lastModified": 1796245999,
-        "narHash": "sha256-f86cEGBz7EefGwCR2RBSqG1sn+qgLwdZtKcg+V50F40=",
+        "lastModified": 1796510297,
+        "narHash": "sha256-MJG3CcllEv6/frP8pW4h5l884HJ+gpzxKwQsPyj1G/o=",
         "owner": "srid",
         "repo": "linux-omarchy-nix",
-        "rev": "841fface26191ae8acd6e707e471bd8ff26601bf",
+        "rev": "0a6e397fd9f1dcb3e6fd77e1479110b9286aa283",
         "type": "github"
       },
       "original": {
@@ -1245,11 +1245,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1794386569,
-        "narHash": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -1346,11 +1346,11 @@
     "omarchy-pkgs": {
       "flake": false,
       "locked": {
-        "lastModified": 1796223665,
-        "narHash": "sha256-yaX0R4PzpMVbIsNVRDSq0ZRtEV/s8dqKNuXNn3Tte1Y=",
+        "lastModified": 1796494251,
+        "narHash": "sha256-6MiEs5bxD36bVVxXsXSP4XhT7sm4iLAZsCtDdLTf0yA=",
         "owner": "omacom",
         "repo": "omarchy-pkgs",
-        "rev": "2117a1a01cc627078d243439190dd0a1502499ea",
+        "rev": "6448ed0e27e7327739beefbaffc9c76ba5d8342d",
         "type": "github"
       },
       "original": {
