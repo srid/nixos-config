@@ -18,6 +18,7 @@ in
     ./audio.nix
     ./camera.nix
     ./chrome
+    ./iphone.nix
     ./crash-capture.nix
     ./dell-xps-16.nix
     ./geforce-now.nix
