@@ -29,7 +29,7 @@ let
     # Do not proxy the SOCKS listener itself. Without this, a cgo/Go
     # client honoring ALL_PROXY=socks5://127.0.0.1:${toString socksPort}
     # has its connect(127.0.0.1, ${toString socksPort}) intercepted and
-    # sent through the tunnel as idli→127.0.0.1:${toString socksPort} →
+    # sent through the tunnel as the jumphost→127.0.0.1:${toString socksPort} →
     # "connection refused".
     localnet 127.0.0.0/255.0.0.0
     localnet ::1/128
@@ -60,14 +60,14 @@ in
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     (pkgs.writeShellScriptBin "juspay-chrome" ''
       ${socksOrDie "juspay-chrome"}
-      # SOCKS4: Chrome socks5 sends hostnames to idli, whose MagicDNS
-      # cannot resolve public names. SOCKS4 resolves on this machine.
+      # SOCKS5: let the jumphost resolve; local DNS returns IPv6 addresses
+      # that the jumphost cannot dial.
       # --disable-quic: OpenSSH SOCKS has no UDP (HTTP/3 would hang).
       if [ "$#" -eq 0 ]; then
         set -- "http://${puHost}/grafana/"
       fi
       exec open -na "Google Chrome" --args \
-        --proxy-server="socks4://127.0.0.1:${toString socksPort}" \
+        --proxy-server="socks5://127.0.0.1:${toString socksPort}" \
         --user-data-dir="$HOME/.chrome-juspay" \
         --disable-quic \
         "$@"

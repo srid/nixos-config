@@ -19,6 +19,7 @@ in
     (self + /k8s/odu-lane.nix)
     (self + /modules/nixos/cache.nix)
     (self + /modules/nixos/linux/gc.nix)
+    (self + /modules/nixos/linux/netbird-gateway.nix)
     ./configuration.nix
   ];
 

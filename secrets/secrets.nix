@@ -10,6 +10,8 @@ let
   naiveintent = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPBdMc145nH1JYFDF6q6gsSN/pqr3HCf1/BTgmOz6lod root@naiveintent";
   # OVH dedicated; host key pre-seeded at install (see configurations/nixos/croissant/README.md)
   croissant = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINyvR3teMNb8tdNLXkLLfcPT6ntZjW9QRFQ1U+spbbkN root@croissant";
+  # pce host key; decrypts the NetBird setup key for its declarative container.
+  pce = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICjTooz9XMsZKQsUfSapKJrGnSIcqad76WYoIS5nITaB root@nixos";
   # home-manager identity (~/.ssh/agenix), not the host key
   kolu-bot = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINgJNPiUb9JjusNGqChTsenpvVbgjcv5GTDLEu4OJnIV toor@kolu-bot";
   systems = [
@@ -42,4 +44,6 @@ in
   # Reusable, pre-authorized Tailscale auth key (1Password: "tailscale join");
   # lets a freshly installed host join the tailnet on first boot.
   "tailscale-authkey.age".publicKeys = users ++ [ croissant ];
+  # Reusable NetBird setup key for the gateway container on pce.
+  "netbird-setup-key.age".publicKeys = users ++ [ pce ];
 }
