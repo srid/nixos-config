@@ -43,9 +43,9 @@
 
     kolu.url = "github:juspay/kolu";
     drishti.url = "github:srid/drishti";
-    olai.url = "github:juspay/olai/pull/763/head";
+    olai.url = "github:juspay/olai/pull/790/head";
     # odu's service: board, CI, cache, GitHub sign-in (server mode).
-    odu.url = "github:juspay/odu/31a7f7434d2f86f1e2248b73f2f5fbb3a76b78cc";
+    odu.url = "github:juspay/odu";
 
     # Coding-agent launchers; the Juspay profile is installed by modules/home/work/coding-agents.nix.
     agent-distro.url = "github:juspay/agent-distro";

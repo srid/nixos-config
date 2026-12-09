@@ -23,8 +23,8 @@
   onepassword = {
     enable = true;
     envFiles.olai.secrets = {
-      OLAI_MAIL_OAUTH_CLIENT = "op://Kubernetes/olai-mail/client_id";
-      OLAI_MAIL_OAUTH_SECRET = "op://Kubernetes/olai-mail/client_secret";
+      OLAI_GOOGLE_OAUTH_CLIENT = "op://Kubernetes/olai-google/client_id";
+      OLAI_GOOGLE_OAUTH_SECRET = "op://Kubernetes/olai-google/client_secret";
     };
   };
 
