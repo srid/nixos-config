@@ -40,6 +40,39 @@ in
 
   home-manager.sharedModules = [
     ({ config, ... }: {
+      # olai's own home-manager module (imported by ./olai.nix) carries this
+      # option: it builds the plugin into olai's local plugin directory and
+      # reloads it when an activation changes its files. Its reload uses the
+      # Noctalia this desktop runs, not pkgs.noctalia.
+      services.olai.noctalia = {
+        enable = true;
+        package = config.programs.noctalia.package;
+      };
+      # What olai's module leaves to the user: switching the plugin on and
+      # naming its widget. A list in one file replaces the same list in
+      # another, so Noctalia's own settings file wins over this when it has
+      # one (it does); the module never writes these for that reason.
+      xdg.configFile."noctalia/olai.toml".text = ''
+        [plugins]
+        enabled = ["olai/now"]
+
+        # Noctalia's default end section, with the widget first.
+        [bar.default]
+        end = [
+          "olai_now",
+          "media",
+          "tray",
+          "notifications",
+          "clipboard",
+          "network",
+          "bluetooth",
+          "volume",
+          "brightness",
+          "battery",
+          "control-center",
+          "session",
+        ]
+      '';
       home.file."Pictures/Wallpapers/KDE".source = kdeWallpapers;
       xdg.configFile."noctalia/shell.toml".text = ''
         [shell]

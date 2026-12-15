@@ -124,6 +124,7 @@ Serve provides HTTPS within the tailnet, not Funnel.
 | `deskflow.nix` | Deskflow server/screen settings (currently disabled) |
 | `desktop/plasma.nix`, `desktop/niri.nix`, `desktop/noctalia.nix` | Desktop-specific settings and controls |
 | `desktop/noctalia-calendar.nix` | Google Calendar account and event display |
+| olai's home-manager module (`services.olai.noctalia`) | Bar widget for olai's Now page, shipped by olai itself: count, click draws the page in a panel, right click opens olai; no local plugin files |
 | `desktop/input-preferences.nix`, `desktop/displays.nix`, `desktop/power.nix` | Input preferences, monitor profiles, sleep policy |
 | `desktop/keyring.nix`, `chrome/` | Wallet integration, Chrome settings, restart and login restoration |
 | `desktop/video.nix`, `desktop/recording.nix` | Video player, file associations, recording fixes |
