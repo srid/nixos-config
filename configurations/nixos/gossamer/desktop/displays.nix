@@ -53,6 +53,10 @@ in
                   position = "2276,0"; # right of the Studio Display
                 }
                 dockedLaptop
+                {
+                  criteria = "DP-2";
+                  status = "disable";
+                }
               ];
             };
           }
