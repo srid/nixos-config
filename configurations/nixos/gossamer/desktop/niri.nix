@@ -92,6 +92,10 @@ in
           Mod+Right { focus-column-right; }
           Mod+Up { focus-window-up; }
           Mod+Down { focus-window-down; }
+          Mod+H { focus-column-left; }
+          Mod+J { focus-window-or-workspace-down; }
+          Mod+K { focus-window-or-workspace-up; }
+          Mod+L { focus-column-right; }
           Mod+Shift+Left { move-column-left; }
           Mod+Shift+Right { move-column-right; }
           Mod+Shift+Up { move-window-up; }
@@ -100,6 +104,7 @@ in
           Mod+Page_Down { focus-workspace-down; }
           Mod+Shift+Page_Up { move-column-to-workspace-up; }
           Mod+Shift+Page_Down { move-column-to-workspace-down; }
+          Mod+Shift+Ctrl+Up { move-workspace-to-monitor "DP-2"; }
           Mod+Ctrl+Left { focus-monitor-left; }
           Mod+Ctrl+Right { focus-monitor-right; }
           Mod+F { maximize-column; }
