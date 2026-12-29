@@ -8,7 +8,7 @@ let
     position = "0,0";
   };
   studio = {
-    criteria = "Apple Computer Inc StudioDisplay 0x361CF30E";
+    criteria = "DP-2";
     status = "enable";
     mode = "5120x2880@60Hz";
     scale = 2.25;
@@ -41,7 +41,7 @@ in
         enable = true;
         systemdTarget = "niri.service";
         # First matching profile wins. Disable the spare MST tile only when the
-        # real Studio Display is present, leaving other DP-2 monitors usable.
+        # real Studio Display is present, leaving other DP-1 monitors usable.
         settings = [
           {
             profile = {
@@ -52,9 +52,14 @@ in
                   inherit (uperfect) criteria status scale;
                   position = "2276,0"; # right of the Studio Display
                 }
-                dockedLaptop
+                (
+                  laptop
+                  // {
+                    position = "0,1280"; # below the Studio Display
+                  }
+                )
                 {
-                  criteria = "DP-2";
+                  criteria = "DP-1";
                   status = "disable";
                 }
               ];
@@ -67,7 +72,7 @@ in
                 studio
                 dockedLaptop
                 {
-                  criteria = "DP-2";
+                  criteria = "DP-1";
                   status = "disable";
                 }
               ];

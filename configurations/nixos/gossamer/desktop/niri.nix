@@ -100,6 +100,10 @@ in
           Mod+Shift+Right { move-column-right; }
           Mod+Shift+Up { move-window-up; }
           Mod+Shift+Down { move-window-down; }
+          Mod+Shift+H { focus-monitor-left; }
+          Mod+Shift+J { focus-monitor-down; }
+          Mod+Shift+K { focus-monitor-up; }
+          Mod+Shift+L { focus-monitor-right; }
           Mod+Page_Up { focus-workspace-up; }
           Mod+Page_Down { focus-workspace-down; }
           Mod+Shift+Page_Up { move-column-to-workspace-up; }
