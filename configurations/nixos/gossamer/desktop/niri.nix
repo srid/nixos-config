@@ -2,6 +2,7 @@
 let
   input = import ./input-preferences.nix;
   focusOrLaunch = pkgs.callPackage ./focus-or-launch.nix { };
+  displayTool = pkgs.callPackage ./niri-display-tool.nix { };
   # olai runs as a user service on this laptop (configurations/nixos/gossamer/olai.nix),
   # exposed as https://gossamer.rooster-blues.ts.net/; this is its installed PWA
   # ("olai [gossamer]") in the Default profile.
@@ -108,7 +109,8 @@ in
           Mod+Page_Down { focus-workspace-down; }
           Mod+Shift+Page_Up { move-column-to-workspace-up; }
           Mod+Shift+Page_Down { move-column-to-workspace-down; }
-          Mod+Shift+Ctrl+Up { move-workspace-to-monitor "DP-2"; }
+          Mod+Shift+Ctrl+Up { spawn "${displayTool}/bin/niri-display-tool" "move-workspace-to-studio"; }
+          Mod+Shift+Ctrl+Right { spawn "${displayTool}/bin/niri-display-tool" "move-workspace-to-uperfect"; }
           Mod+Ctrl+Left { focus-monitor-left; }
           Mod+Ctrl+Right { focus-monitor-right; }
           Mod+F { maximize-column; }

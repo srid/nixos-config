@@ -1,6 +1,7 @@
 { pkgs, ... }:
 let
   focusOrLaunch = pkgs.callPackage ./focus-or-launch.nix { };
+  displayTool = pkgs.callPackage ./niri-display-tool.nix { };
   xyneSpacesAppId = "nehccadabpmiepmbehdpbccnlmgeodmk";
   kdeWallpapers = pkgs.runCommand "kde-wallpaper-gallery" { nativeBuildInputs = [ pkgs.python3 ]; } ''
     mkdir -p "$out"
@@ -119,6 +120,24 @@ in
         auto_hide = true
         # Let windows use the dock's area; the revealed dock overlays them.
         reserve_space = false
+
+        [shell.launcher.dmenu.entry.studio]
+        label = "Move workspace to Studio Display"
+        global = true
+        command = "echo 'Move workspace to Studio Display'"
+        exec = "${displayTool}/bin/niri-display-tool move-workspace-to-studio"
+
+        [shell.launcher.dmenu.entry.uperfect]
+        label = "Move workspace to UPerfect"
+        global = true
+        command = "echo 'Move workspace to UPerfect'"
+        exec = "${displayTool}/bin/niri-display-tool move-workspace-to-uperfect"
+
+        [shell.launcher.dmenu.entry.display-layout]
+        label = "Apply display layout"
+        global = true
+        command = "echo 'Apply display layout'"
+        exec = "${displayTool}/bin/niri-display-tool layout"
       '';
       # Shell-specific bindings live alongside the shell, not in the compositor.
       xdg.configFile."niri/noctalia.kdl".text = ''
