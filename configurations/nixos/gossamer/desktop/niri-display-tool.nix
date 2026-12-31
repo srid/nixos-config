@@ -1,4 +1,4 @@
-{ writeShellApplication, niri, jq, coreutils }:
+{ writeShellApplication, niri, jq, coreutils, ddcutil }:
 let
   m = import ./monitors.nix;
   mode = d: "${toString d.width}x${toString d.height}@${d.refresh}";
@@ -9,7 +9,7 @@ let
 in
 writeShellApplication {
   name = "niri-display-tool";
-  runtimeInputs = [ niri jq coreutils ];
+  runtimeInputs = [ niri jq coreutils ddcutil ];
   text = ''
     if [[ -z "''${NIRI_SOCKET:-}" ]]; then
       runtime_dir="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
@@ -87,6 +87,11 @@ writeShellApplication {
           else
             place "$uperfect" ${mode m.uperfect} ${toString m.uperfect.scale} ${logicalWidth m.laptop}
           fi
+          # Last, so that a slow or failed DDC exchange cannot hold up the
+          # layout. The connector's own I2C bus identifies the monitor.
+          bus="$(basename "$(readlink /sys/class/drm/card*-"$uperfect"/ddc)")"
+          ddcutil --bus "''${bus#i2c-}" setvcp 10 ${toString m.uperfect.brightness} \
+            || echo "niri-display-tool: could not set the UPerfect's brightness" >&2
         fi
         ;;
       *)

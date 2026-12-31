@@ -19,6 +19,9 @@
     height = 2400;
     refresh = "59.994";
     scale = 2;
+    # Percent, held on every layout. It has no backlight device, so this goes
+    # over DDC/CI.
+    brightness = 100;
   };
   # The Studio Display's second MST head offers only this size and is never a
   # usable display.
