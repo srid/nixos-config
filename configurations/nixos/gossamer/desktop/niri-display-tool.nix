@@ -1,4 +1,12 @@
 { writeShellApplication, niri, jq, coreutils }:
+let
+  m = import ./monitors.nix;
+  mode = d: "${toString d.width}x${toString d.height}@${d.refresh}";
+  # jq test on an output: it offers this display's size.
+  offers = d: "any(.value.modes[]?; .width == ${toString d.width} and .height == ${toString d.height})";
+  # Logical width: where an output placed to this display's right begins.
+  logicalWidth = d: toString (builtins.ceil (d.width / d.scale));
+in
 writeShellApplication {
   name = "niri-display-tool";
   runtimeInputs = [ niri jq coreutils ];
@@ -13,11 +21,19 @@ writeShellApplication {
       done
     fi
 
+    # place <output> <mode> <scale> <x>
+    place() {
+      niri msg output "$1" on
+      niri msg output "$1" mode "$2"
+      niri msg output "$1" scale "$3"
+      niri msg output "$1" position set "$4" 0
+    }
+
     cmd="''${1:-layout}"
     outputs="$(niri msg --json outputs)"
     laptop="$(jq -r '[to_entries[] | select(.key | startswith("eDP-"))][0].key // empty' <<<"$outputs")"
-    studio="$(jq -r '[to_entries[] | select(any(.value.modes[]?; .width >= 5120))][0].key // empty' <<<"$outputs")"
-    uperfect="$(jq -r '[to_entries[] | select(any(.value.modes[]?; .width == 3840 and .height == 2400))][0].key // empty' <<<"$outputs")"
+    studio="$(jq -r '[to_entries[] | select(${offers m.studio})][0].key // empty' <<<"$outputs")"
+    uperfect="$(jq -r '[to_entries[] | select(${offers m.uperfect})][0].key // empty' <<<"$outputs")"
 
     case "$cmd" in
       move-workspace-to-studio)
@@ -35,52 +51,41 @@ writeShellApplication {
         niri msg action move-workspace-to-monitor "$uperfect"
         ;;
       layout)
-        # The Studio Display exposes a spare MST head with only 2560x2880
-        # modes; it is never a usable display. Catch it by mode, not connector.
         if [[ -n "$studio" ]]; then
-          tiles="$(jq -r \
+          spare="$(jq -r \
             --arg studio "$studio" \
             --arg uperfect "$uperfect" \
             --arg laptop "$laptop" '
               [ to_entries[]
                 | select(.key != $studio and .key != $uperfect and .key != $laptop)
-                | select(any(.value.modes[]?; .width == 2560 and .height == 2880))
+                | select(${offers m.studioSpareHead})
                 | .key
               ][]
             ' <<<"$outputs")"
-          while IFS= read -r tile; do
-            if [[ -n "$tile" ]]; then
-              niri msg output "$tile" off
+          while IFS= read -r head; do
+            if [[ -n "$head" ]]; then
+              niri msg output "$head" off
             fi
-          done <<< "$tiles"
+          done <<< "$spare"
         fi
 
         if [[ -n "$laptop" ]]; then
           if [[ -n "$studio" ]]; then
             niri msg output "$laptop" off
           else
-            niri msg output "$laptop" on
-            niri msg output "$laptop" mode 3200x2000@120.000
-            niri msg output "$laptop" scale 1.55
-            niri msg output "$laptop" position set 0 0
+            place "$laptop" ${mode m.laptop} ${toString m.laptop.scale} 0
           fi
         fi
 
         if [[ -n "$studio" ]]; then
-          niri msg output "$studio" on
-          niri msg output "$studio" mode 5120x2880@60.000
-          niri msg output "$studio" scale 2.25
-          niri msg output "$studio" position set 0 0
+          place "$studio" ${mode m.studio} ${toString m.studio.scale} 0
         fi
 
         if [[ -n "$uperfect" ]]; then
-          niri msg output "$uperfect" on
-          niri msg output "$uperfect" mode 3840x2400@59.994
-          niri msg output "$uperfect" scale 2
           if [[ -n "$studio" ]]; then
-            niri msg output "$uperfect" position set 2276 0
+            place "$uperfect" ${mode m.uperfect} ${toString m.uperfect.scale} ${logicalWidth m.studio}
           else
-            niri msg output "$uperfect" position set 2065 0
+            place "$uperfect" ${mode m.uperfect} ${toString m.uperfect.scale} ${logicalWidth m.laptop}
           fi
         fi
         ;;
@@ -90,5 +95,5 @@ writeShellApplication {
         ;;
     esac
   '';
-  meta.description = "Configure Niri display layouts and move workspaces to the Studio Display";
+  meta.description = "Apply the Niri display layout and move workspaces to a named display";
 }

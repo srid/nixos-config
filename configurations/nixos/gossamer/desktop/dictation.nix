@@ -43,12 +43,24 @@
         Service.CPUQuota = "200%";
       };
 
-      xdg.configFile."niri/dictation.kdl".text = ''
-        binds {
-          Mod+D repeat=false { spawn "${pkgs.voxtype-vulkan}/bin/voxtype" "record" "toggle"; }
-          Mod+Shift+D repeat=false { spawn "${pkgs.voxtype-vulkan}/bin/voxtype" "record" "cancel"; }
-        }
-      '';
+      desktop.niri.binds = {
+        "Mod+D" = {
+          action = [
+            "${pkgs.voxtype-vulkan}/bin/voxtype"
+            "record"
+            "toggle"
+          ];
+          properties = "repeat=false";
+        };
+        "Mod+Shift+D" = {
+          action = [
+            "${pkgs.voxtype-vulkan}/bin/voxtype"
+            "record"
+            "cancel"
+          ];
+          properties = "repeat=false";
+        };
+      };
     }
   ];
 }

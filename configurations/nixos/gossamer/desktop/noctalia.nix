@@ -1,8 +1,13 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
-  focusOrLaunch = pkgs.callPackage ./focus-or-launch.nix { };
-  displayTool = pkgs.callPackage ./niri-display-tool.nix { };
-  xyneSpacesAppId = "nehccadabpmiepmbehdpbccnlmgeodmk";
+  apps = import ./apps.nix { inherit pkgs; };
+  displayTool = lib.getExe pkgs.niri-display-tool;
+  msg = args: [ "noctalia" "msg" ] ++ args;
+  # Volume and brightness keys also work on the lock screen.
+  msgWhenLocked = args: {
+    action = msg args;
+    properties = "allow-when-locked=true";
+  };
   kdeWallpapers = pkgs.runCommand "kde-wallpaper-gallery" { nativeBuildInputs = [ pkgs.python3 ]; } ''
     mkdir -p "$out"
     python3 - "$out" <<'PY'
@@ -100,7 +105,7 @@ in
 
         [hot_corners.top_right]
         action = "command"
-        command = "${focusOrLaunch}/bin/niri-focus-or-launch chrome-${xyneSpacesAppId}-Default ${pkgs.google-chrome}/bin/google-chrome --profile-directory=Default --app-id=${xyneSpacesAppId}"
+        command = "${lib.concatStringsSep " " apps.xyneSpaces}"
 
         [location]
         auto_locate = false
@@ -125,37 +130,40 @@ in
         label = "Move workspace to Studio Display"
         global = true
         command = "echo 'Move workspace to Studio Display'"
-        exec = "${displayTool}/bin/niri-display-tool move-workspace-to-studio"
+        exec = "${displayTool} move-workspace-to-studio"
 
         [shell.launcher.dmenu.entry.uperfect]
         label = "Move workspace to UPerfect"
         global = true
         command = "echo 'Move workspace to UPerfect'"
-        exec = "${displayTool}/bin/niri-display-tool move-workspace-to-uperfect"
+        exec = "${displayTool} move-workspace-to-uperfect"
 
         [shell.launcher.dmenu.entry.display-layout]
         label = "Apply display layout"
         global = true
         command = "echo 'Apply display layout'"
-        exec = "${displayTool}/bin/niri-display-tool layout"
+        exec = "${displayTool} layout"
       '';
       # Shell-specific bindings live alongside the shell, not in the compositor.
-      xdg.configFile."niri/noctalia.kdl".text = ''
-        // Noctalia owns the hot corner and its activation delay.
-        gestures { hot-corners { off; }; }
-        binds {
-          Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-          Mod+S { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
-          Mod+Comma { spawn "noctalia" "msg" "settings-toggle"; }
-          Mod+L { spawn "noctalia" "msg" "session" "lock"; }
-          Alt+Tab { spawn "noctalia" "msg" "window-switcher"; }
-          XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
-          XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
-          XF86AudioMute allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
-          XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
-          XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
-        }
-      '';
+      desktop.niri = {
+        # Noctalia owns the hot corner and its activation delay.
+        extraConfig = ''
+          gestures { hot-corners { off; }; }
+        '';
+        binds = {
+          "Mod+Space" = msg [ "panel-toggle" "launcher" ];
+          "Mod+S" = msg [ "panel-toggle" "control-center" ];
+          "Mod+Comma" = msg [ "settings-toggle" ];
+          # Mod+L moves focus (hjkl); this is Niri's own default for locking.
+          "Mod+Alt+L" = msg [ "session" "lock" ];
+          "Alt+Tab" = msg [ "window-switcher" ];
+          "XF86AudioRaiseVolume" = msgWhenLocked [ "volume-up" ];
+          "XF86AudioLowerVolume" = msgWhenLocked [ "volume-down" ];
+          "XF86AudioMute" = msgWhenLocked [ "volume-mute" ];
+          "XF86MonBrightnessUp" = msgWhenLocked [ "brightness-up" ];
+          "XF86MonBrightnessDown" = msgWhenLocked [ "brightness-down" ];
+        };
+      };
     })
   ];
 }

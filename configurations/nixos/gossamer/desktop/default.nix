@@ -1,5 +1,6 @@
 {
   imports = [
+    ./packages.nix
     ./plasma.nix
     ./niri.nix
     ./noctalia.nix
